@@ -53,7 +53,7 @@ function drainEvents() {
   world.events.length = 0;
 }
 
-// Screenshot mode: ?shot=start|play|kitchen|escaped stages one deterministic
+// Screenshot mode: ?shot=start|play|kitchen|caught|escaped stages one
 // scene and draws it once, so a headless browser can capture the real game.
 const params = new URLSearchParams(window.location.search);
 const shot = params.get('shot');

@@ -80,15 +80,23 @@ for (const seed of seeds) {
 check('autopilot escapes on at least 3 of 5 seeds', escapes >= 3, `${escapes}/5 escaped`);
 
 // --- Screenshot scenes ------------------------------------------------------
-for (const shot of ['start', 'play', 'kitchen', 'escaped']) {
+for (const shot of ['start', 'play', 'kitchen', 'caught', 'escaped']) {
   const world = makeWorld(7);
   const staged = stageShot(shot, world);
-  const want = shot === 'start' ? 'title' : shot === 'escaped' ? 'escaped' : 'play';
+  const want = shot === 'start' ? 'title' : shot === 'escaped' ? 'escaped' : shot === 'caught' ? 'caught' : 'play';
   check(
     `shot=${shot} stages ${want}`,
-    staged.screen === want || (shot !== 'escaped' && staged.screen === 'play'),
+    staged.screen === want || (shot !== 'escaped' && shot !== 'caught' && staged.screen === 'play'),
     `got ${staged.screen}, ${Math.floor(world.distance)}m, score ${world.score}`,
   );
+  if (shot === 'caught') {
+    // The farmer must have closed in for the grab before the frame is taken.
+    check(
+      'caught shot: farmer celebrating over the turkey',
+      world.farmer.state === 'celebrate',
+      `farmer state ${world.farmer.state}, gap ${Math.round(world.farmer.gap)}`,
+    );
+  }
 }
 
 // --- Determinism: the same seed, twice, is the same game ---------------------

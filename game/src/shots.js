@@ -93,6 +93,29 @@ export function stageShot(name, world) {
     }
     return { screen: world.screen };
   }
+  if (name === 'caught') {
+    resetWorld(world, 7, SCREEN_PLAY);
+    world.demo = false;
+    // No input at all: the turkey runs into the first fence, stumbles three
+    // times and is caught — the fail state the contact sheet must prove.
+    // Then let the farmer close in for the grab before capturing, so the
+    // frame shows him celebrating over the turkey, not standing far behind.
+    let guard = 0;
+    while (world.screen === SCREEN_PLAY && guard < 60 * 120) {
+      stepWorld(world, STEP, null);
+      guard += 1;
+    }
+    guard = 0;
+    while (
+      world.screen === SCREEN_CAUGHT &&
+      world.farmer.state !== 'celebrate' &&
+      guard < 60 * 6
+    ) {
+      stepWorld(world, STEP, null);
+      guard += 1;
+    }
+    return { screen: world.screen };
+  }
   if (name === 'escaped') {
     resetWorld(world, 7, SCREEN_PLAY);
     world.demo = false;
