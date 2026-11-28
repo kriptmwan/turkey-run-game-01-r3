@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gobble Dash — Thanksgiving Breakout</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #2a1408; height: 100%; }
+  body { display: flex; align-items: center; justify-content: center; font-family: 'Trebuchet MS', Verdana, sans-serif; }
+  #wrap { width: min(1280px, 100vw); }
+  canvas { display: block; width: 100%; height: auto; background: #ff9e5e; }
+  #help { color: #ffe9b0; text-align: center; font-size: 14px; padding: 10px 16px 16px; line-height: 1.5; }
+  #help b { color: #ffd94d; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="720"></canvas>
+  <div id="help">
+    <b>SPACE / W / ↑</b> jump (golden feather = double jump) &nbsp;·&nbsp; <b>S / ↓</b> slide &nbsp;·&nbsp; <b>SHIFT</b> dash &nbsp;·&nbsp; <b>P</b> pause &nbsp;·&nbsp; <b>R</b> restart &nbsp;·&nbsp; <b>M</b> mute<br>
+    Run the farmyard, the barn and the kitchen. Dodge fences and puddles, slide under high knives, jump the low ones, time the oven flames — and don't let the farmer catch you before the Freedom Gate.
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
