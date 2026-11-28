@@ -73,16 +73,18 @@ function spawnPattern(field, stage, now, speed) {
   const rng = field.rng;
   const kind = pick(rng, stage.hazards);
   const x = 1340 + range(rng, 0, 120);
+  let created = null;
   if (kind === 'knifeHigh' || kind === 'knifeLow') {
     field.knives.push(makeKnife(x, kind === 'knifeHigh', now));
   } else {
-    field.obstacles.push(makeObstacle(kind, x, stage));
+    created = makeObstacle(kind, x, stage);
+    field.obstacles.push(created);
   }
   // Corn arcs over jump obstacles so the jump is rewarded, not just survived.
-  const ob = field.obstacles[field.obstacles.length - 1];
-  if (ob && (ob.move === 'jump' || kind === 'oven')) {
+  // (Only over the obstacle this pattern just made — never over a stale one.)
+  if (created && (created.move === 'jump' || kind === 'oven')) {
     for (let i = 0; i < 3; i += 1) {
-      field.pickups.push(makePickup('corn', ob.x + ob.w / 2 - 44 + i * 44, GROUND_Y - 190 + Math.abs(i - 1) * 34));
+      field.pickups.push(makePickup('corn', created.x + created.w / 2 - 44 + i * 44, GROUND_Y - 190 + Math.abs(i - 1) * 34));
     }
   }
   // Rare treats, placed where a careful player looks: behind a branch, high up.
@@ -112,7 +114,9 @@ export function updateHazards(field, dt, distance, speed, now) {
   for (const ob of field.obstacles) ob.x -= dx;
   for (const k of field.knives) {
     if (!k.flying && now - k.thrownAt >= KNIFE.telegraph) k.flying = true;
-    k.x -= (k.flying ? KNIFE.speed : dx);
+    // A flying knife crosses at KNIFE.speed px PER SECOND — the * dt matters:
+    // without it the knife teleports 620 px a frame and skips the turkey.
+    k.x -= k.flying ? KNIFE.speed * dt : dx;
   }
   for (const p of field.pickups) {
     p.x -= dx;

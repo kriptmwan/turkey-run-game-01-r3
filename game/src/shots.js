@@ -49,12 +49,14 @@ export function stageShot(name, world) {
       stepWorld(world, STEP, null);
       guard += 1;
       if (world.distance < 1600) continue;
-      const oven = world.field.obstacles.find((o) => o.kind === 'oven' && o.x > 420 && o.x < 1150);
-      const knife = world.field.knives.find((k) => k.flying && k.x > 500 && k.x < 1200);
+      const oven = world.field.obstacles.find((o) => o.kind === 'oven' && o.x > 300 && o.x < 1250);
+      // Any knife on screen counts: a flying one, or one still telegraphing
+      // at the right edge with its glint and "!" — both read as a knife.
+      const knife = world.field.knives.find((k) => k.x > 300 && k.x < 1300);
       if (oven && ovenFlameOn(oven) && knife) break;
       if (oven && ovenFlameOn(oven) && guard > 60 * 200) break; // oven alone, late
     }
-    return { screen: world.screen === SCREEN_CAUGHT ? SCREEN_CAUGHT : SCREEN_PLAY };
+    return { screen: world.screen };
   }
   if (name === 'escaped') {
     resetWorld(world, 7, SCREEN_PLAY);
