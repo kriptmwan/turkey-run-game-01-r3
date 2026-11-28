@@ -1,5 +1,6 @@
 # Gobble Dash — Thanksgiving Breakout
 
+[![make.fun · turkey-run-game-01](https://make.fun/badge/turkey-run-game-01.svg)](https://make.fun/bounty/turkey-run-game-01)
 [![make.fun · turkey-run-game-01](https://make.fun/badge/turkey-run-game-01/kriptmwan/turkey-run-game-01-r3/rank.svg)](https://make.fun/bounty/turkey-run-game-01)
 [![reward](https://make.fun/badge/turkey-run-game-01/kriptmwan/turkey-run-game-01-r3/reward.svg)](https://make.fun/bounty/turkey-run-game-01)
 
