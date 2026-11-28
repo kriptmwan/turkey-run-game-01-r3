@@ -60,7 +60,14 @@ export function stageShot(name, world) {
         if (oven && ovenFlameOn(oven) && fallback === null) {
           fallback = { seed, distance: world.distance, score: world.score };
         }
-        const knife = world.field.knives.find((k) => k.flying && k.x > 400 && k.x < 1250);
+        // The knife must sit well inside the frame, ahead of the oven:
+        // patterns spawn >=680 px apart, so a knife only shares the frame
+        // with an oven when it is 650-900 px ahead of it. The oven must sit
+        // at the left (x<=550) so the knife lands at 950-1200, clearly
+        // visible — a knife 5 px inside the right edge reads as nothing.
+        const knife = world.field.knives.find(
+          (k) => oven && oven.x <= 550 && k.x - oven.x >= 650 && k.x - oven.x <= 900 && k.x <= 1200,
+        );
         if (oven && ovenFlameOn(oven) && knife) {
           framed = true;
           break;

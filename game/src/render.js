@@ -692,7 +692,9 @@ export function drawWorld(ctx, world) {
     else if (ob.kind === 'oven') drawOven(ctx, ob, world.time);
   }
   for (const p of world.field.pickups) {
-    if (!p.taken) drawPickup(ctx, p, world.time);
+    // The title screen hides pickups: their labels ("2× JUMP", "ZOOM!") sit
+    // on the START button in the demo run behind the card.
+    if (!p.taken && world.screen !== SCREEN_TITLE) drawPickup(ctx, p, world.time);
   }
   for (const k of world.field.knives) drawKnife(ctx, k, world.time);
   drawFarmer(ctx, world.farmer, world.time);
