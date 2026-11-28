@@ -27,7 +27,10 @@ const server = createServer((req, res) => {
     res.end('not found');
     return;
   }
-  res.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' });
+  res.writeHead(200, {
+    'content-type': TYPES[extname(file)] ?? 'application/octet-stream',
+    'cache-control': 'no-store', // screenshots must always get the newest build
+  });
   res.end(readFileSync(file));
 });
 
