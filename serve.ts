@@ -19,7 +19,8 @@ const TYPES: Record<string, string> = {
 };
 
 const server = createServer((req, res) => {
-  const path = req.url === '/' ? '/index.html' : (req.url ?? '/index.html').split('?')[0];
+  let path = (req.url ?? '/').split('?')[0];
+  if (path === '/' || path === '') path = '/index.html';
   const file = join(root, path);
   if (!file.startsWith(root) || !existsSync(file)) {
     res.writeHead(404);
