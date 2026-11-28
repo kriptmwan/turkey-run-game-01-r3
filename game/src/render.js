@@ -611,7 +611,10 @@ function dimWorld(ctx) {
 }
 
 function drawTitle(ctx, world) {
-  dimWorld(ctx);
+  // A stronger dim than the other screens: the demo run behind the title
+  // must not fight the words, and a pickup must never sit on the button.
+  ctx.fillStyle = 'rgba(30,10,0,0.62)';
+  ctx.fillRect(0, 0, CANVAS.width, CANVAS.height);
   outlinedText(ctx, 'GOBBLE DASH', 640, 150, 92, '#ffd94d', 'center');
   outlinedText(ctx, '🦃 THANKSGIVING BREAKOUT 🦃', 640, 224, 34, '#fff', 'center');
   text(ctx, 'Thanksgiving is coming. The farmer has the oven hot and the carving knife sharp.', 640, 292, 22, '#ffe9b0', 'center');

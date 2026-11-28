@@ -58,6 +58,11 @@ function drainEvents() {
 const params = new URLSearchParams(window.location.search);
 const shot = params.get('shot');
 if (shot) {
+  // Screenshot mode: hide the help bar so the page is exactly 1280x720 with
+  // no scrollbar (a scrollbar shifts the canvas and clips the HUD).
+  const help = document.getElementById('help');
+  if (help) help.style.display = 'none';
+  document.body.style.overflow = 'hidden';
   stageShot(shot, world);
   drawWorld(ctx, world);
 } else {

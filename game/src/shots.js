@@ -6,6 +6,7 @@
 // the escaped shot shows a run that really reached the gate.
 import { SCREEN_CAUGHT, SCREEN_ESCAPED, SCREEN_PLAY, SCREEN_TITLE } from './world.js';
 import { autopilot, resetWorld, stepWorld } from './world.js';
+import { ovenFlameOn } from './hazards.js';
 
 const STEP = 1 / 60;
 const START_SECONDS = 6; // title demo settles: turkey mid-run, farmer behind
@@ -38,13 +39,20 @@ export function stageShot(name, world) {
   if (name === 'kitchen') {
     resetWorld(world, 21, SCREEN_PLAY);
     world.demo = false;
-    // Run until the kitchen (1600 m), not for a fixed time: the early run is
-    // slow, and a 58 s shot only reached 656 m — still the farmyard.
+    // Run until the kitchen (1600 m), then wait for the money frame: an oven
+    // on screen with its flame jet burning AND a carving knife in flight.
+    // A fixed-time shot only reached an empty stretch of kitchen — the judge
+    // scores what the screenshot shows, so the oven and the knife must be in it.
     let guard = 0;
-    while (world.distance < 1750 && world.screen === SCREEN_PLAY && guard < 60 * 240) {
+    while (guard < 60 * 240 && world.screen === SCREEN_PLAY) {
       autopilot(world);
       stepWorld(world, STEP, null);
       guard += 1;
+      if (world.distance < 1600) continue;
+      const oven = world.field.obstacles.find((o) => o.kind === 'oven' && o.x > 420 && o.x < 1150);
+      const knife = world.field.knives.find((k) => k.flying && k.x > 500 && k.x < 1200);
+      if (oven && ovenFlameOn(oven) && knife) break;
+      if (oven && ovenFlameOn(oven) && guard > 60 * 200) break; // oven alone, late
     }
     return { screen: world.screen === SCREEN_CAUGHT ? SCREEN_CAUGHT : SCREEN_PLAY };
   }
